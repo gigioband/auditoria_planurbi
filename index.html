@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoria de Consistência - Bairros de Fortaleza</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Auditoria de Consistência</h1>
+                </div>
+                <p class="subtitle">Análise Comparativa de Dados Cadastrais - Fortaleza</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Relatório de Auditoria - Dezembro 2025</h2>
+                <p>Análise detalhada de consistência entre bases Kalana e Planurbi</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <i class="fas fa-database"></i>
+                        <div>
+                            <span class="number">634</span>
+                            <span class="label">Total de Registros</span>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <span class="number">78.5%</span>
+                            <span class="label">Taxa Média de Consistência</span>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <span class="number">2</span>
+                            <span class="label">Bairros Auditados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparativo Geral -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-balance-scale"></i>
+                Comparativo Geral dos Bairros
+            </h2>
+            
+            <div class="comparison-cards">
+                <!-- Praia Bonita Card -->
+                <div class="neighborhood-card best">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Praia Bonita</h3>
+                        </div>
+                        <span class="badge badge-success">
+                            <i class="fas fa-trophy"></i>
+                            MELHOR
+                        </span>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="main-metric">
+                            <span class="percentage excellent">84.8%</span>
+                            <span class="metric-label">Taxa de Consistência</span>
+                        </div>
+                        
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="praiaBonita-chart"></canvas>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <i class="fas fa-list-ol"></i>
+                                <div>
+                                    <span class="metric-value">130</span>
+                                    <span class="metric-name">Registros Totais</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <i class="fas fa-link"></i>
+                                <div>
+                                    <span class="metric-value">92</span>
+                                    <span class="metric-name">Com Match</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <span class="metric-value warning">14</span>
+                                    <span class="metric-name">Inconsistências</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <i class="fas fa-percentage"></i>
+                                <div>
+                                    <span class="metric-value success">15.2%</span>
+                                    <span class="metric-name">Taxa de Erro</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pattern-alert">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Padrão Identificado:</strong>
+                                <span>T → P (78.6% dos casos) - Padrão inverso!</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <span class="status-badge status-good">
+                                <i class="fas fa-check"></i>
+                                BOM
+                            </span>
+                            <span class="grade">Nota: 8.5/10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arquipélago do Sol Card -->
+                <div class="neighborhood-card moderate">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Arquipélago do Sol</h3>
+                        </div>
+                        <span class="badge badge-warning">
+                            <i class="fas fa-exclamation"></i>
+                            ATENÇÃO
+                        </span>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="main-metric">
+                            <span class="percentage moderate">77.1%</span>
+                            <span class="metric-label">Taxa de Consistência</span>
+                        </div>
+                        
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="arquipelago-chart"></canvas>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <i class="fas fa-list-ol"></i>
+                                <div>
+                                    <span class="metric-value">504</span>
+                                    <span class="metric-name">Registros Totais</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <i class="fas fa-link"></i>
+                                <div>
+                                    <span class="metric-value">388</span>
+                                    <span class="metric-name">Com Match</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <span class="metric-value warning">89</span>
+                                    <span class="metric-name">Inconsistências</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <i class="fas fa-percentage"></i>
+                                <div>
+                                    <span class="metric-value warning">22.9%</span>
+                                    <span class="metric-name">Taxa de Erro</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pattern-alert warning">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Padrão Identificado:</strong>
+                                <span>P → T (97.8% dos casos)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <span class="status-badge status-moderate">
+                                <i class="fas fa-minus-circle"></i>
+                                RAZOÁVEL
+                            </span>
+                            <span class="grade">Nota: 7.7/10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gráfico Comparativo -->
+    <section class="chart-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                Análise Comparativa Detalhada
+            </h2>
+            
+            <div class="chart-wrapper">
+                <div class="chart-box">
+                    <h3>Comparativo de Consistência</h3>
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="comparison-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-icon excellent">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Praia Bonita Lidera</h4>
+                        <p>Com 84.8% de consistência, Praia Bonita apresenta os melhores resultados entre os bairros auditados.</p>
+                    </div>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-icon warning">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Padrão Inverso</h4>
+                        <p>Praia Bonita apresenta padrão T→P (78.6%), inverso ao Arquipélago do Sol (P→T 97.8%).</p>
+                    </div>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-icon moderate">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Ações Necessárias</h4>
+                        <p>Total de 103 registros precisam de correção entre os dois bairros (14 + 89).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalhes por Bairro -->
+    <section class="details-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-list"></i>
+                Análise Detalhada por Bairro
+            </h2>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('praia-bonita')">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Praia Bonita
+                </button>
+                <button class="tab-button" onclick="showTab('arquipelago')">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Arquipélago do Sol
+                </button>
+            </div>
+
+            <!-- Praia Bonita Tab -->
+            <div id="praia-bonita" class="tab-content active">
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-chart-pie"></i> Distribuição de Tipos - Kalana</h3>
+                        <div class="distribution-chart">
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="pb-kalana-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="distribution-stats">
+                            <div class="dist-item">
+                                <span class="dist-label">P (Predial):</span>
+                                <span class="dist-value">92 (70.8%)</span>
+                            </div>
+                            <div class="dist-item">
+                                <span class="dist-label">T (Territorial):</span>
+                                <span class="dist-value">38 (29.2%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fas fa-chart-pie"></i> Distribuição de Tipos - Planurbi</h3>
+                        <div class="distribution-chart">
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="pb-planurbi-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="distribution-stats">
+                            <div class="dist-item">
+                                <span class="dist-label">P (Predial):</span>
+                                <span class="dist-value">107 (96.4%)</span>
+                            </div>
+                            <div class="dist-item">
+                                <span class="dist-label">T (Territorial):</span>
+                                <span class="dist-value">4 (3.6%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problems-section">
+                    <h3><i class="fas fa-exclamation-circle"></i> Problemas Identificados</h3>
+                    <div class="problems-grid">
+                        <div class="problem-card low">
+                            <div class="problem-header">
+                                <span class="severity-badge low">🟢 BAIXA</span>
+                                <h4>Inconsistências de Classificação</h4>
+                            </div>
+                            <p>14 imóveis com tipos divergentes (15.2%)</p>
+                            <ul>
+                                <li>T → P: 11 casos (78.6%)</li>
+                                <li>P → T: 3 casos (21.4%)</li>
+                            </ul>
+                        </div>
+
+                        <div class="problem-card medium">
+                            <div class="problem-header">
+                                <span class="severity-badge medium">🟡 MÉDIA</span>
+                                <h4>Padrão Inverso</h4>
+                            </div>
+                            <p>Padrão T→P (78.6%) inverso aos outros bairros</p>
+                            <ul>
+                                <li>Requer investigação específica</li>
+                                <li>Sugere problema diferente ou complementar</li>
+                            </ul>
+                        </div>
+
+                        <div class="problem-card medium">
+                            <div class="problem-header">
+                                <span class="severity-badge medium">🟡 MÉDIA</span>
+                                <h4>Registros Sem Match</h4>
+                            </div>
+                            <p>57 registros sem correspondência</p>
+                            <ul>
+                                <li>38 apenas na Kalana (29.2%)</li>
+                                <li>19 apenas na Planurbi (17.1%)</li>
+                            </ul>
+                        </div>
+
+                        <div class="problem-card low">
+                            <div class="problem-header">
+                                <span class="severity-badge low">🟢 BAIXA</span>
+                                <h4>Dados Inválidos</h4>
+                            </div>
+                            <p>19 registros inválidos na Planurbi (14.6%)</p>
+                            <ul>
+                                <li>Kalana 100% preenchida ✅</li>
+                                <li>Marcados como "Não encontrado"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3><i class="fas fa-lightbulb"></i> Recomendações - Praia Bonita</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-badge short">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Curto Prazo (1 semana)</h4>
+                                <ul>
+                                    <li>Validar manualmente os 11 casos T→P (padrão inverso)</li>
+                                    <li>Analisar por que há padrão inverso</li>
+                                    <li>Investigar registros sem match</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-badge medium">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Médio Prazo (2-3 semanas)</h4>
+                                <ul>
+                                    <li>Corrigir os 14 registros identificados</li>
+                                    <li>Completar 19 dados vazios/inválidos</li>
+                                    <li>Re-auditar após correções</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-badge long">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Longo Prazo (1-2 meses)</h4>
+                                <ul>
+                                    <li>Implementar sincronização automática</li>
+                                    <li>Usar Praia Bonita como benchmark</li>
+                                    <li>Estabelecer governança de dados</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arquipélago do Sol Tab -->
+            <div id="arquipelago" class="tab-content">
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-chart-pie"></i> Distribuição de Tipos - Kalana</h3>
+                        <div class="distribution-chart">
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="arq-kalana-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="distribution-stats">
+                            <div class="dist-item">
+                                <span class="dist-label">P (Predial):</span>
+                                <span class="dist-value">482 (100%)</span>
+                            </div>
+                            <div class="alert-box">
+                                <i class="fas fa-info-circle"></i>
+                                Kalana tem APENAS tipo P (Predial)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fas fa-chart-pie"></i> Distribuição de Tipos - Planurbi</h3>
+                        <div class="distribution-chart">
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="arq-planurbi-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="distribution-stats">
+                            <div class="dist-item">
+                                <span class="dist-label">P (Predial):</span>
+                                <span class="dist-value">339 (77.4%)</span>
+                            </div>
+                            <div class="dist-item">
+                                <span class="dist-label">T (Territorial):</span>
+                                <span class="dist-value">97 (22.1%)</span>
+                            </div>
+                            <div class="dist-item">
+                                <span class="dist-label">Ruínas:</span>
+                                <span class="dist-value">2 (0.5%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problems-section">
+                    <h3><i class="fas fa-exclamation-circle"></i> Problemas Identificados</h3>
+                    <div class="problems-grid">
+                        <div class="problem-card medium">
+                            <div class="problem-header">
+                                <span class="severity-badge medium">🟡 MÉDIA</span>
+                                <h4>Divergência de Classificação</h4>
+                            </div>
+                            <p>89 imóveis com tipos divergentes (22.9%)</p>
+                            <ul>
+                                <li>P → T: 87 casos (97.8%)</li>
+                                <li>P → Ruínas: 2 casos (2.2%)</li>
+                            </ul>
+                        </div>
+
+                        <div class="problem-card medium">
+                            <div class="problem-header">
+                                <span class="severity-badge medium">🟡 MÉDIA</span>
+                                <h4>Registros Sem Match</h4>
+                            </div>
+                            <p>145 registros sem correspondência</p>
+                            <ul>
+                                <li>95 apenas na Kalana (19.7%)</li>
+                                <li>50 apenas na Planurbi (11.4%)</li>
+                            </ul>
+                        </div>
+
+                        <div class="problem-card low">
+                            <div class="problem-header">
+                                <span class="severity-badge low">🟢 BAIXA</span>
+                                <h4>Dados Vazios</h4>
+                            </div>
+                            <p>88 registros com dados vazios</p>
+                            <ul>
+                                <li>22 na Kalana (4.4%)</li>
+                                <li>66 na Planurbi (13.1%)</li>
+                            </ul>
+                        </div>
+
+                        <div class="problem-card low">
+                            <div class="problem-header">
+                                <span class="severity-badge low">🟢 BAIXA</span>
+                                <h4>Ruínas</h4>
+                            </div>
+                            <p>2 imóveis classificados como Ruínas</p>
+                            <ul>
+                                <li>Casos especiais que requerem atenção</li>
+                                <li>Validar se classificação está correta</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <h3><i class="fas fa-exchange-alt"></i> Comparativo com Altavistta</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Métrica</th>
+                                    <th>Altavistta</th>
+                                    <th>Arq. do Sol</th>
+                                    <th>Diferença</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total com match</td>
+                                    <td>420</td>
+                                    <td>388</td>
+                                    <td class="negative">-32</td>
+                                </tr>
+                                <tr>
+                                    <td>Inconsistências</td>
+                                    <td>301</td>
+                                    <td>89</td>
+                                    <td class="positive">-212 ✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Taxa de inconsistência</td>
+                                    <td>71.7%</td>
+                                    <td>22.9%</td>
+                                    <td class="positive">-48.8 pp ✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Taxa de consistência</td>
+                                    <td>28.3%</td>
+                                    <td>77.1%</td>
+                                    <td class="positive">+48.8 pp ✅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert-box success">
+                        <i class="fas fa-check-circle"></i>
+                        Arquipélago do Sol está MUITO MELHOR que Altavistta: menos da metade de inconsistências e mais que o dobro de consistência.
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3><i class="fas fa-lightbulb"></i> Recomendações - Arquipélago do Sol</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-badge short">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Curto Prazo (1 semana)</h4>
+                                <ul>
+                                    <li>Validar manualmente amostra de 10-15 imóveis</li>
+                                    <li>Definir qual base é a "verdade"</li>
+                                    <li>Investigar registros sem match</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-badge medium">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Médio Prazo (2-3 semanas)</h4>
+                                <ul>
+                                    <li>Desenvolver script para corrigir 89 registros</li>
+                                    <li>Completar dados vazios (88 registros)</li>
+                                    <li>Re-auditar após correção</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-badge long">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Longo Prazo (1-2 meses)</h4>
+                                <ul>
+                                    <li>Implementar sincronização automática</li>
+                                    <li>Resolver problemas de Altavistta (prioridade)</li>
+                                    <li>Sistema de alertas para inconsistências</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ranking Section -->
+    <section class="ranking-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-medal"></i>
+                Ranking de Qualidade
+            </h2>
+            
+            <div class="ranking-cards">
+                <div class="rank-card gold">
+                    <div class="rank-badge">
+                        <i class="fas fa-trophy"></i>
+                        <span>1º</span>
+                    </div>
+                    <h3>Praia Bonita</h3>
+                    <div class="rank-score">84.8%</div>
+                    <p class="rank-status">EXCELENTE</p>
+                    <div class="rank-details">
+                        <span><i class="fas fa-check"></i> 15.2% de erro</span>
+                        <span><i class="fas fa-star"></i> Nota 8.5/10</span>
+                    </div>
+                </div>
+
+                <div class="rank-card silver">
+                    <div class="rank-badge">
+                        <i class="fas fa-medal"></i>
+                        <span>2º</span>
+                    </div>
+                    <h3>Arquipélago do Sol</h3>
+                    <div class="rank-score">77.1%</div>
+                    <p class="rank-status">RAZOÁVEL</p>
+                    <div class="rank-details">
+                        <span><i class="fas fa-exclamation"></i> 22.9% de erro</span>
+                        <span><i class="fas fa-star"></i> Nota 7.7/10</span>
+                    </div>
+                </div>
+
+                <div class="rank-card bronze">
+                    <div class="rank-badge">
+                        <i class="fas fa-medal"></i>
+                        <span>3º</span>
+                    </div>
+                    <h3>Altavistta</h3>
+                    <div class="rank-score">28.3%</div>
+                    <p class="rank-status">CRÍTICO</p>
+                    <div class="rank-details">
+                        <span><i class="fas fa-times"></i> 71.7% de erro</span>
+                        <span><i class="fas fa-exclamation-triangle"></i> Requer atenção urgente</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusões -->
+    <section class="conclusion-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i>
+                Conclusões e Próximos Passos
+            </h2>
+
+            <div class="conclusion-grid">
+                <div class="conclusion-card positive">
+                    <h3><i class="fas fa-check-circle"></i> Pontos Positivos</h3>
+                    <ul>
+                        <li>Praia Bonita com excelente taxa de 84.8%</li>
+                        <li>Arquipélago do Sol melhor que Altavistta</li>
+                        <li>Problemas identificáveis e corrigíveis</li>
+                        <li>Padrões claros facilitam correção</li>
+                        <li>Base Kalana 100% preenchida (Praia Bonita)</li>
+                    </ul>
+                </div>
+
+                <div class="conclusion-card attention">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Pontos de Atenção</h3>
+                    <ul>
+                        <li>103 inconsistências totais para corrigir</li>
+                        <li>Padrões invertidos entre bairros</li>
+                        <li>202 registros sem match entre bases</li>
+                        <li>107 registros com dados vazios</li>
+                        <li>Causa raiz precisa ser investigada</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="next-steps">
+                <h3><i class="fas fa-forward"></i> Ações Imediatas Recomendadas</h3>
+                <div class="steps-grid">
+                    <div class="step-card priority-high">
+                        <div class="step-number">1</div>
+                        <h4>Validação Manual</h4>
+                        <p>Validar amostras dos casos problemáticos para entender a causa raiz das inconsistências.</p>
+                        <span class="priority-badge high">Alta Prioridade</span>
+                    </div>
+
+                    <div class="step-card priority-high">
+                        <div class="step-number">2</div>
+                        <h4>Investigar Padrão Inverso</h4>
+                        <p>Compreender por que Praia Bonita tem padrão T→P enquanto outros têm P→T.</p>
+                        <span class="priority-badge high">Alta Prioridade</span>
+                    </div>
+
+                    <div class="step-card priority-medium">
+                        <div class="step-number">3</div>
+                        <h4>Correção em Massa</h4>
+                        <p>Desenvolver scripts para corrigir os 103 registros identificados com backup prévio.</p>
+                        <span class="priority-badge medium">Média Prioridade</span>
+                    </div>
+
+                    <div class="step-card priority-medium">
+                        <div class="step-number">4</div>
+                        <h4>Sincronização Automática</h4>
+                        <p>Implementar sistema de sincronização e alertas para prevenir novas inconsistências.</p>
+                        <span class="priority-badge medium">Média Prioridade</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h3>Meta: 100% de Consistência</h3>
+                <p>Com as ações recomendadas, é possível atingir 100% de consistência em ambos os bairros em até 3 meses.</p>
+                <div class="progress-goal">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78.5%"></div>
+                    </div>
+                    <span class="progress-label">Atual: 78.5% → Meta: 100%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4><i class="fas fa-info-circle"></i> Sobre esta Auditoria</h4>
+                    <p>Relatório gerado automaticamente em 12 de dezembro de 2025</p>
+                    <p>Análise de consistência entre bases Kalana e Planurbi</p>
+                </div>
+                <div class="footer-stats">
+                    <div class="footer-stat">
+                        <i class="fas fa-calendar"></i>
+                        <span>Dez/2025</span>
+                    </div>
+                    <div class="footer-stat">
+                        <i class="fas fa-database"></i>
+                        <span>634 Registros</span>
+                    </div>
+                    <div class="footer-stat">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>2 Bairros</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><i class="fas fa-lock"></i> Documento confidencial - Uso interno apenas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
